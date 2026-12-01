@@ -1,3 +1,46 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-ink-950: #0a0a0a;
+  --color-ink-900: #111111;
+  --color-ink-800: #3a3a3a;
+  --color-ink-700: #2a2a2a;
+  --color-pink-500: #ff2e93;
+  --color-pink-600: #e0157a;
+  --color-snow-50: #ffffff;
+  --color-snow-100: #f5f5f5;
+  --color-snow-200: #e6e6e6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-snow-50);
+  color: var(--color-ink-950);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes cta-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(255 46 147 / 0.55); }
+  70% { box-shadow: 0 0 0 18px rgb(255 46 147 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(255 46 147 / 0); }
+}
+
+.cta {
+  animation: cta-pulse 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta { animation: none; }
+}
