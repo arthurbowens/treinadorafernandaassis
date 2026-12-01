@@ -1,34 +1,75 @@
-<!-- Topo -->
-<header class="absolute inset-x-0 top-0 z-20">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-    <span class="inline-flex items-center gap-3">
-      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-500 font-display text-lg font-bold text-ink-950">FA</span>
-      <span class="flex flex-col leading-none">
-        <span class="font-display text-xl font-bold tracking-tight text-snow-50">Fernanda Assis</span>
-        <span class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-pink-500">Personal Trainer</span>
-      </span>
-    </span>
-    <a
-      [href]="whatsapp"
-      target="_blank"
-      rel="noopener"
-      class="rounded-full border border-snow-50/40 px-4 py-2 text-sm font-semibold text-snow-50 transition hover:bg-snow-50 hover:text-ink-900"
-    >
-      Falar no WhatsApp
+<!-- TOPO / MENU -->
+<header class="fixed inset-x-0 top-0 z-40 border-b border-snow-50/10 bg-ink-950/85 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
+    <a href="#topo" class="flex flex-col leading-none" (click)="menuOpen.set(false)">
+      <span class="font-display text-xl font-bold tracking-tight text-snow-50">Fernanda Assis</span>
+      <span class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-pink-500">Personal Trainer</span>
     </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Principal">
+      @for (l of links; track l.href) {
+        <a [href]="l.href" class="text-sm font-semibold text-snow-100 transition hover:text-pink-500">{{ l.label }}</a>
+      }
+      <a
+        [href]="whatsapp"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 rounded-full bg-pink-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pink-600"
+      >
+        <app-icon name="whatsapp" class="h-4 w-4" />
+        Quero começar
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-snow-50/20 text-snow-50 md:hidden"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="menu-mobile"
+      aria-label="Abrir menu"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen() ? 'x' : 'menu'" class="h-6 w-6" />
+    </button>
   </div>
+
+  @if (menuOpen()) {
+    <div id="menu-mobile" class="border-t border-snow-50/10 bg-ink-950 px-5 pb-6 pt-2 md:hidden">
+      <nav class="flex flex-col" aria-label="Menu mobile">
+        @for (l of links; track l.href) {
+          <a
+            [href]="l.href"
+            (click)="menuOpen.set(false)"
+            class="border-b border-snow-50/10 py-4 text-lg font-semibold text-snow-50"
+          >
+            {{ l.label }}
+          </a>
+        }
+      </nav>
+      <a
+        [href]="whatsapp"
+        target="_blank"
+        rel="noopener"
+        class="mt-5 flex items-center justify-center gap-2 rounded-full bg-pink-500 px-6 py-4 text-base font-extrabold uppercase tracking-wide text-white"
+      >
+        <app-icon name="whatsapp" class="h-5 w-5" />
+        Chamar no WhatsApp
+      </a>
+    </div>
+  }
 </header>
 
-<main>
+<main id="topo">
   <!-- HERO -->
   <section class="relative overflow-hidden bg-ink-900 text-snow-50">
-    <div class="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-ink-700/50 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-pink-500/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-pink-500/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-pink-500/15 blur-3xl"></div>
 
-    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-32 md:grid-cols-[1.15fr_0.85fr] md:pb-28 md:pt-40">
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-24 pt-32 md:grid-cols-[1.15fr_0.85fr] md:pb-28 md:pt-40">
       <div>
-        <p class="mb-5 inline-block rounded-full bg-snow-50/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-pink-500">
-          Vida Ativa Studio Fitness · Campina Verde/MG · Online
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-snow-50/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-pink-500">
+          <app-icon name="map-pin" class="h-4 w-4" />
+          Campina Verde/MG · Presencial e Online
         </p>
         <h1 class="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
           Você faz tudo certo e <em class="text-pink-500">não emagrece?</em>
@@ -41,27 +82,30 @@
             [href]="whatsapp"
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-pink-500 px-7 py-4 text-base font-bold text-white shadow-lg shadow-pink-500/30 transition hover:-translate-y-0.5 hover:bg-pink-600"
+            class="cta inline-flex items-center justify-center gap-3 rounded-full bg-pink-500 px-8 py-5 text-lg font-extrabold uppercase tracking-wide text-white shadow-xl shadow-pink-500/40 transition hover:-translate-y-0.5 hover:bg-pink-600"
           >
+            <app-icon name="whatsapp" class="h-6 w-6" />
             Quero treinar com estratégia
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="#metodo" class="text-center text-sm font-semibold text-snow-100 underline-offset-4 hover:underline">
-            Ver como funciona
+            <app-icon name="arrow-right" class="h-5 w-5" />
           </a>
         </div>
-        <p class="mt-8 text-sm italic text-snow-100/70">
-          “Treinar sem estratégia é como dirigir sem destino.”
-        </p>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-snow-100/80">
+          <li class="flex items-center gap-2"><app-icon name="check" class="h-4 w-4 text-pink-500" /> Treino individualizado</li>
+          <li class="flex items-center gap-2"><app-icon name="check" class="h-4 w-4 text-pink-500" /> Sem julgamento</li>
+          <li class="flex items-center gap-2"><app-icon name="check" class="h-4 w-4 text-pink-500" /> Presencial ou online</li>
+        </ul>
       </div>
 
       <div class="relative mx-auto w-full max-w-sm">
         <div class="aspect-[4/5] overflow-hidden rounded-[2rem] border-2 border-pink-500 shadow-2xl shadow-pink-500/20">
           <img src="fernanda.jpg" alt="Fernanda Assis, personal trainer, no studio" class="h-full w-full object-cover object-top" fetchpriority="high">
         </div>
-        <div class="absolute -bottom-5 -left-4 rounded-2xl bg-snow-50 px-5 py-3 text-ink-900 shadow-xl">
-          <p class="text-xs font-semibold uppercase tracking-wider text-ink-700">Personal &amp; Empreendedora</p>
-          <p class="text-sm font-bold">CREF 051485-G/MG</p>
+        <div class="absolute -bottom-5 -left-4 flex items-center gap-3 rounded-2xl bg-snow-50 px-5 py-3 text-ink-950 shadow-xl">
+          <app-icon name="dumbbell" class="h-7 w-7 text-pink-500" />
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-800">Personal &amp; Empreendedora</p>
+            <p class="text-sm font-bold">CREF 051485-G/MG</p>
+          </div>
         </div>
       </div>
     </div>
@@ -74,7 +118,7 @@
       <h2 class="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">
         Sinceramente? Eu precisava te dar esse choque de realidade.
       </h2>
-      <p class="mt-4 text-lg text-ink-800/80">
+      <p class="mt-4 text-lg text-ink-800">
         Se você se reconhece em alguma dessas frases, você não está sozinha, e o problema quase nunca é falta de esforço.
       </p>
     </div>
@@ -82,35 +126,51 @@
     <div class="mt-12 grid gap-5 sm:grid-cols-2">
       @for (p of pains; track p.title) {
         <article class="rounded-3xl border border-snow-200 bg-white p-7 shadow-sm">
-          <h3 class="font-display text-xl font-bold leading-snug text-ink-900">{{ p.title }}</h3>
-          <p class="mt-3 leading-relaxed text-ink-800/80">{{ p.text }}</p>
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-950 text-pink-500">
+            <app-icon [name]="p.icon" class="h-6 w-6" />
+          </span>
+          <h3 class="mt-5 font-display text-xl font-bold leading-snug text-ink-950">{{ p.title }}</h3>
+          <p class="mt-3 leading-relaxed text-ink-800">{{ p.text }}</p>
         </article>
       }
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        [href]="whatsapp"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center justify-center gap-3 rounded-full bg-ink-950 px-8 py-5 text-base font-extrabold uppercase tracking-wide text-white transition hover:-translate-y-0.5 hover:bg-pink-500 sm:text-lg"
+      >
+        <app-icon name="whatsapp" class="h-6 w-6" />
+        Me identifiquei, quero mudar isso
+        <app-icon name="arrow-right" class="h-5 w-5" />
+      </a>
     </div>
   </section>
 
   <!-- MÉTODO -->
-  <section id="metodo" class="bg-snow-100 py-20 md:py-28">
+  <section id="metodo" class="scroll-mt-16 bg-snow-100 py-20 md:py-28">
     <div class="mx-auto max-w-6xl px-5">
       <div class="max-w-2xl">
         <p class="text-sm font-semibold uppercase tracking-widest text-pink-600">O método</p>
         <h2 class="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">
           Chega de tentativa e erro.
         </h2>
-        <p class="mt-4 text-lg text-ink-800/80">
+        <p class="mt-4 text-lg text-ink-800">
           Meu papel é desenhar a estratégia exata para o seu corpo e o seu objetivo, para que cada treino conte.
         </p>
       </div>
 
       <div class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
-        @for (m of method; track m.title; let i = $index) {
+        @for (m of method; track m.title) {
           <div class="flex gap-5">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink-900 font-display text-lg font-bold text-snow-50">
-              {{ i + 1 }}
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pink-500 text-white">
+              <app-icon [name]="m.icon" class="h-6 w-6" />
             </span>
             <div>
-              <h3 class="text-lg font-bold text-ink-900">{{ m.title }}</h3>
-              <p class="mt-1.5 leading-relaxed text-ink-800/80">{{ m.text }}</p>
+              <h3 class="text-lg font-bold text-ink-950">{{ m.title }}</h3>
+              <p class="mt-1.5 leading-relaxed text-ink-800">{{ m.text }}</p>
             </div>
           </div>
         }
@@ -119,34 +179,59 @@
   </section>
 
   <!-- LONGEVIDADE -->
-  <section class="bg-ink-900 py-20 text-snow-50 md:py-28">
+  <section class="bg-ink-950 py-20 text-snow-50 md:py-28">
     <div class="mx-auto max-w-4xl px-5 text-center">
-      <p class="text-sm font-semibold uppercase tracking-widest text-pink-500">Longevidade ativa</p>
+      <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-pink-500/15 text-pink-500">
+        <app-icon name="heart-pulse" class="h-7 w-7" />
+      </span>
+      <p class="mt-5 text-sm font-semibold uppercase tracking-widest text-pink-500">Longevidade ativa</p>
       <h2 class="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-5xl">
         Envelhecer com saúde não é sorte. São as escolhas que você faz hoje.
       </h2>
       <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-snow-100/85">
         O treino de força é cuidado com o seu futuro: mais músculo, mais autonomia, mais disposição. O envelhecimento biológico pode ser desacelerado, e cada treino bem feito hoje conta.
       </p>
+      <a
+        [href]="whatsapp"
+        target="_blank"
+        rel="noopener"
+        class="cta mt-9 inline-flex items-center justify-center gap-3 rounded-full bg-pink-500 px-8 py-5 text-base font-extrabold uppercase tracking-wide text-white transition hover:-translate-y-0.5 hover:bg-pink-600 sm:text-lg"
+      >
+        <app-icon name="whatsapp" class="h-6 w-6" />
+        Quero cuidar do meu futuro
+        <app-icon name="arrow-right" class="h-5 w-5" />
+      </a>
     </div>
   </section>
 
   <!-- STUDIO -->
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+  <section id="studio" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 md:py-28">
     <div class="grid items-center gap-12 md:grid-cols-2">
       <div>
         <p class="text-sm font-semibold uppercase tracking-widest text-pink-600">Vida Ativa Studio Fitness</p>
         <h2 class="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">
           Um lugar onde você quer voltar.
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-800/80">
+        <p class="mt-5 text-lg leading-relaxed text-ink-800">
           Tomamos um bom café, fazemos exercícios, distraímos a mente… em boa companhia. A turma da manhã tem muita diversão, exercício e boas risadas.
         </p>
-        <ul class="mt-6 space-y-3 text-ink-900">
-          <li class="flex gap-3"><span class="mt-1 text-pink-500">✔</span> Ambiente acolhedor e sem julgamento</li>
-          <li class="flex gap-3"><span class="mt-1 text-pink-500">✔</span> Cuidado com a saúde física e mental</li>
-          <li class="flex gap-3"><span class="mt-1 text-pink-500">✔</span> Atendimento também na Academia da Saúde, pelas manhãs</li>
-          <li class="flex gap-3"><span class="mt-1 text-pink-500">✔</span> Opção online: faça parte do time online</li>
+        <ul class="mt-7 space-y-4 text-ink-950">
+          <li class="flex items-center gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-950 text-pink-500"><app-icon name="coffee" class="h-5 w-5" /></span>
+            Ambiente acolhedor e sem julgamento
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-950 text-pink-500"><app-icon name="heart-pulse" class="h-5 w-5" /></span>
+            Cuidado com a saúde física e mental
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-950 text-pink-500"><app-icon name="users" class="h-5 w-5" /></span>
+            Atendimento também na Academia da Saúde, pelas manhãs
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-950 text-pink-500"><app-icon name="monitor" class="h-5 w-5" /></span>
+            Opção online: faça parte do time online
+          </li>
         </ul>
       </div>
       <!-- Espaço de foto do studio -->
@@ -157,7 +242,7 @@
   </section>
 
   <!-- SOBRE -->
-  <section class="bg-snow-100 py-20 md:py-28">
+  <section id="sobre" class="scroll-mt-16 bg-snow-100 py-20 md:py-28">
     <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[0.8fr_1.2fr]">
       <div class="mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-full border-4 border-pink-500">
         <img src="fernanda.jpg" alt="Fernanda Assis" class="h-full w-full object-cover object-[50%_20%]" loading="lazy">
@@ -167,41 +252,44 @@
         <h2 class="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">
           Oi, eu sou a Fernanda.
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-800/80">
+        <p class="mt-5 text-lg leading-relaxed text-ink-800">
           Sou personal trainer (CREF 051485-G/MG) e empreendedora, dona do Vida Ativa Studio Fitness, em Campina Verde. Eu também sou ativa e faço questão de tirar tempo pra mim, então sei como é encaixar o treino na rotina.
         </p>
-        <p class="mt-4 text-lg leading-relaxed text-ink-800/80">
+        <p class="mt-4 text-lg leading-relaxed text-ink-800">
           Acredito que treinar é muito mais do que levantar peso: é cuidar de quem você vai ser daqui a 10, 20, 30 anos. E que o seu melhor resultado começa quando você decide não desistir.
         </p>
         <a
           [href]="instagram"
           target="_blank"
           rel="noopener"
-          class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-800 underline underline-offset-4 hover:text-pink-600"
+          class="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-ink-950 px-5 py-3 text-sm font-bold text-ink-950 transition hover:bg-ink-950 hover:text-white"
         >
-          Me acompanhe no Instagram @treinadora_fernandaassis
+          <app-icon name="instagram" class="h-5 w-5" />
+          &#64;treinadora_fernandaassis
         </a>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="mx-auto max-w-3xl px-5 py-20 md:py-28">
+  <section id="duvidas" class="mx-auto max-w-3xl scroll-mt-16 px-5 py-20 md:py-28">
     <h2 class="text-center font-display text-3xl font-bold tracking-tight md:text-4xl">Perguntas frequentes</h2>
     <div class="mt-10 divide-y divide-snow-200 rounded-3xl border border-snow-200 bg-white">
       @for (item of faq; track item.q; let i = $index) {
         <div>
           <button
             type="button"
-            class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink-900"
+            class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink-950"
             [attr.aria-expanded]="openFaq() === i"
             (click)="toggle(i)"
           >
             {{ item.q }}
-            <span class="text-2xl leading-none text-pink-600" aria-hidden="true">{{ openFaq() === i ? '−' : '+' }}</span>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pink-500 text-white">
+              <app-icon [name]="openFaq() === i ? 'minus' : 'plus'" class="h-4 w-4" />
+            </span>
           </button>
           @if (openFaq() === i) {
-            <p class="px-6 pb-6 leading-relaxed text-ink-800/80">{{ item.a }}</p>
+            <p class="px-6 pb-6 leading-relaxed text-ink-800">{{ item.a }}</p>
           }
         </div>
       }
@@ -209,11 +297,11 @@
   </section>
 
   <!-- CTA FINAL -->
-  <section class="px-5 pb-20 md:pb-28">
-    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-ink-900 px-6 py-16 text-center text-snow-50 md:px-16">
-      <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-pink-500/25 blur-3xl"></div>
+  <section class="px-5 pb-28 md:pb-28">
+    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-ink-950 px-6 py-16 text-center text-snow-50 md:px-16">
+      <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-pink-500/30 blur-3xl"></div>
       <h2 class="relative font-display text-3xl font-bold leading-tight tracking-tight md:text-5xl">
-        O seu melhor resultado começa quando você decide não desistir.
+        O seu melhor resultado começa quando você <em class="text-pink-500">decide não desistir.</em>
       </h2>
       <p class="relative mx-auto mt-5 max-w-xl text-lg text-snow-100/85">
         Me chama no WhatsApp, conta seu objetivo e vamos montar o seu plano.
@@ -222,38 +310,39 @@
         [href]="whatsapp"
         target="_blank"
         rel="noopener"
-        class="relative mt-9 inline-flex items-center gap-2 rounded-full bg-pink-500 px-8 py-4 text-base font-bold text-white shadow-lg shadow-pink-500/30 transition hover:-translate-y-0.5 hover:bg-pink-600"
+        class="cta relative mt-9 inline-flex items-center justify-center gap-3 rounded-full bg-pink-500 px-9 py-5 text-lg font-extrabold uppercase tracking-wide text-white shadow-xl shadow-pink-500/40 transition hover:-translate-y-0.5 hover:bg-pink-600"
       >
-        Chamar a Fernanda no WhatsApp
-        <span aria-hidden="true">→</span>
+        <app-icon name="whatsapp" class="h-6 w-6" />
+        Chamar a Fernanda agora
+        <app-icon name="arrow-right" class="h-5 w-5" />
       </a>
     </div>
   </section>
 </main>
 
-<footer class="border-t border-snow-200 px-5 py-10 text-center text-sm text-ink-800/70">
-  <div class="flex justify-center"><span class="inline-flex items-center gap-3">
-      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-500 font-display text-lg font-bold text-ink-950">FA</span>
-      <span class="flex flex-col leading-none">
-        <span class="font-display text-xl font-bold tracking-tight text-ink-950">Fernanda Assis</span>
-        <span class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-pink-500">Personal Trainer</span>
-      </span>
-    </span></div>
-  <p class="mt-1">CREF 051485-G/MG · Vida Ativa Studio Fitness · Campina Verde – MG</p>
-  <p class="mt-3">
-    <a [href]="instagram" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-pink-600">Instagram</a>
-    ·
-    <a [href]="whatsapp" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-pink-600">WhatsApp</a>
+<footer class="border-t border-snow-200 px-5 pb-24 pt-10 text-center text-sm text-ink-800 md:pb-10">
+  <p class="font-display text-xl font-bold text-ink-950">Fernanda Assis</p>
+  <p class="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-pink-600">Personal Trainer</p>
+  <p class="mt-4">CREF 051485-G/MG · Vida Ativa Studio Fitness · Campina Verde – MG</p>
+  <p class="mt-4 flex items-center justify-center gap-5 font-semibold">
+    <a [href]="instagram" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-pink-600">
+      <app-icon name="instagram" class="h-4 w-4" /> Instagram
+    </a>
+    <a [href]="whatsapp" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-pink-600">
+      <app-icon name="whatsapp" class="h-4 w-4" /> WhatsApp
+    </a>
   </p>
 </footer>
 
-<!-- Botão fixo no mobile -->
-<a
-  [href]="whatsapp"
-  target="_blank"
-  rel="noopener"
-  aria-label="Chamar no WhatsApp"
-  class="fixed bottom-4 right-4 z-30 flex h-14 items-center gap-2 rounded-full bg-[#25d366] px-5 text-sm font-bold text-white shadow-xl transition hover:scale-105 md:hidden"
->
-  WhatsApp
-</a>
+<!-- Barra fixa mobile -->
+<div class="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-ink-950 via-ink-950/90 to-transparent px-4 pb-4 pt-8 md:hidden">
+  <a
+    [href]="whatsapp"
+    target="_blank"
+    rel="noopener"
+    class="cta flex items-center justify-center gap-3 rounded-full bg-pink-500 px-6 py-4 text-base font-extrabold uppercase tracking-wide text-white"
+  >
+    <app-icon name="whatsapp" class="h-6 w-6" />
+    Quero começar agora
+  </a>
+</div>
