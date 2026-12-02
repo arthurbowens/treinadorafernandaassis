@@ -1,9 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component, isDevMode, signal } from '@angular/core';
 import { Icon } from './icon';
 
 interface Card {
   icon: string;
   title: string;
+  text: string;
+}
+
+interface Testimonial {
+  name: string;
+  detail: string;
   text: string;
 }
 
@@ -66,6 +72,30 @@ export class App {
       text: 'Não precisa ser perfeito, precisa ter constância. Eu te ajudo a manter o ritmo mesmo nas semanas difíceis.',
     },
   ];
+
+  // Somente depoimentos reais, com autorização da aluna. Ex.:
+  // { name: 'Nome', detail: 'Aluna do studio', text: 'O que ela escreveu.' },
+  protected readonly testimonials: Testimonial[] = [];
+
+  // TEXTOS FICTÍCIOS, só para visualizar o layout no `npm start`.
+  // Não aparecem no site publicado. Depoimentos reais vão em `testimonials`.
+  private readonly samples: Testimonial[] = isDevMode()
+    ? [
+        { name: 'Aluna 1', detail: 'Presencial', text: 'Eu achava que não tinha tempo. Hoje o treino é meu compromisso comigo, e saio de lá com outra disposição.' },
+        { name: 'Aluna 2', detail: 'Presencial', text: 'Tinha vergonha de começar. Fui acolhida desde o primeiro dia, sem nenhum julgamento.' },
+        { name: 'Aluna 3', detail: 'Online', text: 'Mesmo à distância, sinto que o treino foi pensado para mim. Sei o que fazer e por que estou fazendo.' },
+        { name: 'Aluna 4', detail: 'Presencial', text: 'Antes eu treinava no piloto automático. Com estratégia, finalmente senti minha força evoluir.' },
+        { name: 'Aluna 5', detail: 'Aluna 40+', text: 'Subir escada e carregar as compras ficou muito mais fácil. Me sinto dona do meu corpo de novo.' },
+        { name: 'Aluna 6', detail: 'Turma da manhã', text: 'A turma da manhã é uma terapia: exercício, café e boas risadas. Começo o dia leve.' },
+        { name: 'Aluna 7', detail: 'Online', text: 'Minha rotina é corrida e o plano se encaixou nela. Aprendi que constância vale mais que perfeição.' },
+        { name: 'Aluna 8', detail: 'Aluna 40+', text: 'Voltei a me cuidar depois de anos. Estou dormindo melhor e com muito mais ânimo.' },
+        { name: 'Aluna 9', detail: 'Presencial', text: 'A Fernanda corrige, acompanha e incentiva. Treino com segurança e confiança.' },
+        { name: 'Aluna 10', detail: 'Presencial', text: 'O que mudou não foi só o corpo, foi a cabeça. Hoje eu gosto de treinar.' },
+      ]
+    : [];
+
+  protected readonly isSample = this.testimonials.length === 0;
+  protected readonly shownTestimonials = this.isSample ? this.samples : this.testimonials;
 
   protected readonly faq = [
     {
