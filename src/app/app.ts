@@ -20,6 +20,7 @@ interface Testimonial {
   styleUrl: './app.css',
 })
 export class App {
+  // Número do WhatsApp da Fernanda, usado em todos os botões da página.
   private readonly phone = '5534999002730';
 
   protected readonly whatsapp = this.link(
