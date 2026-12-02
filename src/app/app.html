@@ -272,9 +272,7 @@
       <div class="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4" tabindex="0" aria-label="Depoimentos">
         @for (t of shownTestimonials; track $index) {
           <figure class="w-[85%] shrink-0 snap-start rounded-3xl border border-snow-200 bg-white p-7 shadow-sm sm:w-80">
-            @if (isSample) {
-              <p class="mb-4 inline-block rounded-full bg-ink-950 px-3 py-1 text-xs font-bold uppercase tracking-wider text-pink-500">Exemplo ilustrativo</p>
-            }
+
             <blockquote class="leading-relaxed text-ink-800">“{{ t.text }}”</blockquote>
             <figcaption class="mt-5">
               <p class="font-bold text-ink-950">{{ t.name }}</p>
